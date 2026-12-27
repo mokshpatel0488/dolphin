@@ -140,6 +140,8 @@ a, button, input, textarea, select { -webkit-tap-highlight-color:transparent; }
 .founders-description { max-width:490px; margin:26px 0 0; color:#647b82; font-size:15px; line-height:1.8; }
 .founders-photo-frame { width:min(100%,480px); justify-self:end; margin:0; overflow:hidden; border:1px solid rgba(23,76,93,.12); background:#fffefa; box-shadow:0 24px 60px rgba(30,38,45,.12); }
 .founders-photo { display:block; width:100%; height:auto; }
+.founders-names { display:flex; justify-content:space-between; gap:20px; padding:15px 18px; border-top:1px solid rgba(23,76,93,.12); color:#174c5d; font-size:14px; font-weight:700; }
+.founders-names span:last-child { text-align:right; }
 
 .milestone { position:relative; display:grid; grid-template-columns:46% 54%; min-height:650px; background:#123f51; color:white; overflow:hidden; }
 .milestone-panel { position:relative; z-index:3; align-self:center; padding:70px 20px 70px max(32px,calc((100vw - 1180px)/2)); }

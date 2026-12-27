@@ -9,10 +9,10 @@ export const academy = {
 };
 
 export const foundersPhoto = {
-  src: "/academy/founders.png",
+  src: "/academy/founders-portrait.png",
   alt: "The two founders of Dolphin Academy",
-  width: 163,
-  height: 165,
+  width: 768,
+  height: 783,
 };
 
 export type FounderProfile = {
@@ -21,8 +21,8 @@ export type FounderProfile = {
 };
 
 export const founderProfiles: FounderProfile[] = [
-  { name: null, introduction: null },
-  { name: null, introduction: null },
+  { name: "Ishit Shah", introduction: null },
+  { name: "Jay Patel", introduction: null },
 ];
 
 export const navItems = [

@@ -8,7 +8,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import EnquiryForm from "./EnquiryForm";
 import AcademyPhotoCarousel from "./AcademyPhotoCarousel";
-import { academy, approach, branches, foundersPhoto } from "@/data/academy";
+import { academy, approach, branches, founderProfiles, foundersPhoto } from "@/data/academy";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -137,6 +137,10 @@ export default function HomeExperience() {
               sizes="(max-width: 600px) 100vw, (max-width: 900px) 80vw, 42vw"
               className="founders-photo"
             />
+            <figcaption className="founders-names">
+              <span>{founderProfiles[0].name}</span>
+              <span>{founderProfiles[1].name}</span>
+            </figcaption>
           </figure>
         </div>
       </section>
