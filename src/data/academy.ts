@@ -4,9 +4,26 @@ export const academy = {
   phoneDisplay: "+91 98253 56154",
   phone: "919825356154",
   address: "Elite One13, near Vandematram Cross Road, Gota, Ahmedabad, Gujarat 382481",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Dolphin+Academy+Elite+One13+Gota+Ahmedabad",
+  mapsUrl: "https://share.google/E2Ne71ADShUQ96qss",
   facebookUrl: "https://www.facebook.com/dolphinacademyahmedabad/",
 };
+
+export const foundersPhoto = {
+  src: "/academy/founders.png",
+  alt: "The two founders of Dolphin Academy",
+  width: 163,
+  height: 165,
+};
+
+export type FounderProfile = {
+  name: string | null;
+  introduction: string | null;
+};
+
+export const founderProfiles: FounderProfile[] = [
+  { name: null, introduction: null },
+  { name: null, introduction: null },
+];
 
 export const navItems = [
   { label: "Home", href: "/" },
@@ -52,12 +69,11 @@ export const courses = [
 ];
 
 export const branches = [
-  { name: "Vandematram · Gota", area: "Gota, Ahmedabad", featured: true },
-  { name: "Science City", area: "Ahmedabad" },
-  { name: "Ghatlodiya", area: "Ahmedabad" },
-  { name: "Motera", area: "Ahmedabad" },
-  { name: "Vaishnodevi Circle", area: "Ahmedabad" },
-  { name: "New Gota", area: "Ahmedabad" },
+  { name: "Vandematram · Gota", area: "Gota, Ahmedabad", featured: true, mapsUrl: academy.mapsUrl },
+  { name: "Sola", area: "Near Science City", mapsUrl: "https://maps.google.com/maps?ftid=0x395e9dac9158dfed:0x666fbe7b435f5f0e" },
+  { name: "Ghatlodiya", area: "Ahmedabad", mapsUrl: "https://share.google/2wSvXE4nXRdVqwQzo" },
+  { name: "Vaishnodevi Circle", area: "Ahmedabad", mapsUrl: "https://share.google/zGEiwQh8jItbYuVw1" },
+  { name: "New Gota", area: "Ahmedabad", mapsUrl: "https://share.google/9KiLkTdQcGIsJee4U" },
 ];
 
 export const facebookPhotos = [

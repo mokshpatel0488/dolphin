@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import EnquiryForm from "./EnquiryForm";
 import AcademyPhotoCarousel from "./AcademyPhotoCarousel";
-import { academy, approach, branches } from "@/data/academy";
+import { academy, approach, branches, foundersPhoto } from "@/data/academy";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +33,7 @@ export default function HomeExperience() {
         <div className="hero-grain" />
         <div className="water-ring ring-one" /><div className="water-ring ring-two" />
         <div className="hero-content">
-          <p className="hero-kicker">Dolphin Academy · Gota</p>
+          <p className="hero-kicker">Dolphin Academy · Ahmedabad</p>
           <h1 aria-label="Learn deeper. Dream bigger. Go further.">
             <span className="hero-line">LEARN DEEPER.</span>
             <span className="hero-line">DREAM BIGGER.</span>
@@ -57,7 +58,7 @@ export default function HomeExperience() {
             <div data-reveal><AcademyPhotoCarousel /></div>
             <div className="editorial-copy" data-reveal>
               <p className="large-copy">A place to ask, understand and keep moving forward.</p>
-              <p>Dolphin Academy brings school-level tuition and academic guidance to Gota, Ahmedabad, with a learning environment centred on clarity and steady progress.</p>
+              <p>Dolphin Academy brings school-level tuition and academic guidance to students in Ahmedabad, with a learning environment centred on clarity and steady progress.</p>
               <Link href="/about" className="text-link">ABOUT DOLPHIN <ArrowRight size={16} /></Link>
             </div>
           </div>
@@ -73,10 +74,9 @@ export default function HomeExperience() {
         <div className="branch-map container-main" data-reveal>
           <svg className="branch-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
             <path d="M500 250 C390 170 280 120 150 100" />
-            <path d="M500 250 C450 155 450 100 430 75" />
+            <path d="M500 250 C410 330 300 380 175 400" />
             <path d="M500 250 C625 165 740 105 850 110" />
             <path d="M500 250 C650 320 740 370 845 395" />
-            <path d="M500 250 C410 330 300 380 175 400" />
           </svg>
           <div className="branch-center">
             <span className="branch-pin"><MapPin size={24} /></span>
@@ -89,19 +89,19 @@ export default function HomeExperience() {
             <a
               className={`branch-node branch-node-${index + 1}`}
               key={branch.name}
-              href={`https://wa.me/${academy.phone}?text=${encodeURIComponent(`Hello Dolphin Academy, I would like to enquire about the ${branch.name} branch.`)}`}
+              href={branch.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Ask Dolphin Academy about the ${branch.name} branch on WhatsApp`}
+              aria-label={`Open the ${branch.name} location in Google Maps`}
             >
               <MapPin size={16} />
-              <span><strong>{branch.name}</strong><small>{branch.area} · ask for details</small></span>
+              <span><strong>{branch.name}</strong><small>{branch.area} · view map</small></span>
               <ArrowRight size={14} className="branch-node-arrow" />
             </a>
           ))}
         </div>
         <div className="branch-foot container-main">
-          <span>Branch locations listed in official Facebook posts</span>
+          <span>Open listed locations in Google Maps</span>
           <a href={academy.facebookUrl} target="_blank" rel="noopener noreferrer">VIEW FACEBOOK <ArrowRight size={14} /></a>
         </div>
       </section>
@@ -121,24 +121,23 @@ export default function HomeExperience() {
         </div>
       </section>
 
-      <section className="people-experience">
-        <div className="people-word" aria-hidden="true">PEOPLE</div>
-        <div className="container-main people-grid">
-          <div className="people-copy" data-reveal>
-            <p className="ocean-label">The faculty experience</p>
-            <h2>GREAT TEACHERS.<br />STRONGER<br /><em>FOUNDATIONS.</em></h2>
+      <section className="founders-section">
+        <div className="container-main founders-grid">
+          <div className="founders-copy" data-reveal>
+            <p className="ocean-label">THE PEOPLE BEHIND DOLPHIN</p>
+            <h2>A VISION.<br />TWO FOUNDERS.<br />ONE COMMITMENT<br /><em>TO LEARNING.</em></h2>
+            <p className="founders-description">Every institution begins with a vision. Meet the people behind Dolphin Academy, whose vision and dedication have shaped its educational journey.</p>
           </div>
-          <div className="faculty-placeholder" data-reveal>
-            <div className="silhouette"><span /></div>
-            <div>
-              <p>More than just explanations.</p>
-              <h3>THE PEOPLE BEHIND THE LEARNING.</h3>
-              <span>Behind every understood concept is the guidance that makes it clear. From Science to Social Science, discover an approach to teaching that puts understanding, curiosity and academic development first.</span>
-              <p className="faculty-subheading">Meet the educators who guide students through their academic journey.</p>
-              <span>Faculty names, qualifications and subject expertise will be published after confirmation.</span>
-              <Link href="/faculty">MEET THE FACULTY <ArrowRight size={15} /></Link>
-            </div>
-          </div>
+          <figure className="founders-photo-frame" data-reveal>
+            <Image
+              src={foundersPhoto.src}
+              alt={foundersPhoto.alt}
+              width={foundersPhoto.width}
+              height={foundersPhoto.height}
+              sizes="(max-width: 600px) 100vw, (max-width: 900px) 80vw, 42vw"
+              className="founders-photo"
+            />
+          </figure>
         </div>
       </section>
 
@@ -158,7 +157,12 @@ export default function HomeExperience() {
           <p>Only verified academic achievements and student accomplishments will be showcased here.</p>
           <Link href="/achievements" className="light-link">VIEW ACHIEVEMENTS <ArrowRight size={16} /></Link>
         </div>
-        <div className="milestone-art" aria-hidden="true"><div className="sun-disc" /><div className="achievement-arc" /></div>
+        <div className="milestone-art" aria-hidden="true">
+          <div className="milestone-logo">
+            <Image src="/facebook-profile.jpg" alt="" fill sizes="(max-width: 900px) 82vw, 390px" className="milestone-logo-image" />
+          </div>
+          <div className="achievement-arc" />
+        </div>
       </section>
 
       <section className="gallery-experience">
@@ -168,21 +172,21 @@ export default function HomeExperience() {
             <h2>MORE THAN<br />A CLASSROOM.<br />A PLACE TO <em>GROW.</em></h2>
             <p className="gallery-intro">Get a glimpse into the learning environment at Dolphin Academy. Explore the classrooms, teaching sessions, academic activities and everyday moments that make up the Dolphin Academy experience.</p>
           </div>
-          <div className="gallery-canvas" data-reveal>
-            <div className="gallery-panel panel-one">
+          <div className="gallery-topics" data-reveal>
+            <article className="gallery-topic">
               <span>01</span>
               <div><h3>The Learning Space</h3><p>A closer look at the academy and its learning environment.</p></div>
-            </div>
-            <div className="gallery-panel panel-two">
+            </article>
+            <article className="gallery-topic">
               <span>02</span>
               <div><h3>Teaching in Action</h3><p>Discover how academic concepts come to life through classroom learning.</p></div>
-            </div>
-            <div className="gallery-panel panel-three">
+            </article>
+            <article className="gallery-topic">
               <span>03</span>
               <div><h3>Everyday Moments</h3><p>The people, activities and experiences behind the Dolphin Academy journey.</p></div>
-            </div>
+            </article>
           </div>
-          <p className="gallery-note">Every frame tells a story. Real academy photographs and learning moments will be featured here.</p>
+          <p className="gallery-note">Explore approved academy updates and photographs in the gallery.</p>
           <Link href="/gallery" className="text-link gallery-link">ENTER THE GALLERY <ArrowRight size={16} /></Link>
         </div>
       </section>
@@ -199,7 +203,7 @@ export default function HomeExperience() {
 
       <section className="contact-ribbon">
         <div className="container-main">
-          <p>Dolphin Academy · Gota, Ahmedabad</p>
+          <p>Dolphin Academy · Ahmedabad</p>
           <a href={`tel:+${academy.phone}`}><Phone size={18} /> {academy.phoneDisplay}</a>
           <a href={academy.mapsUrl} target="_blank" rel="noopener noreferrer">ELITE ONE13 · GET DIRECTIONS <ArrowRight size={15} /></a>
         </div>

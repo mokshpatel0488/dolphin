@@ -9,7 +9,7 @@ export default function Logo({ inverse = false }: { inverse?: boolean }) {
       </span>
       <span className="leading-none">
         <strong className={`block text-[17px] font-bold tracking-tight ${inverse ? "text-white" : "text-slate-950"}`}>Dolphin Academy</strong>
-        <span className={`mt-1 block text-[10px] font-bold uppercase tracking-[0.24em] ${inverse ? "text-blue-100" : "text-blue-700"}`}>Gota · Ahmedabad</span>
+        <span className={`mt-1 block text-[10px] font-bold uppercase tracking-[0.24em] ${inverse ? "text-blue-100" : "text-blue-700"}`}>Ahmedabad</span>
       </span>
     </Link>
   );

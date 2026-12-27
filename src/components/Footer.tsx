@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-14 lg:grid-cols-[1.4fr_.7fr_.8fr] lg:px-8">
         <div>
           <Logo inverse />
-          <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">School-level tuition and academic guidance for students at Dolphin Academy, Gota, Ahmedabad.</p>
+          <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">School-level tuition and academic guidance for students at Dolphin Academy, Ahmedabad.</p>
         </div>
         <div>
           <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white">Explore</h2>
